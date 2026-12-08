@@ -1,0 +1,18 @@
+<section>
+    <h3>Then refresh, and read the diff</h3>
+    <pre><code class="language-bash" data-trim>
+SYMFONY_HTTP_RECORDER=record vendor/bin/phpunit --group third-party
+git diff tests/records/
+    </code></pre>
+    <pre class="fragment"><code class="language-diff" data-trim>
+   "content": {
+     "mimeType": "application/json",
+-    "text": "{\"status\":\"succeeded\",\"amount\":4200}"
++    "text": "{\"status\":\"paid\",\"amount\":{\"value\":4200}}"
+   }
+    </code></pre>
+    <p class="fragment callout" style="font-size: 0.6em;">
+        An unchanged exchange keeps its exact place in the file: the diff only shows <b>what the API changed</b>.
+        Review it, adapt the code, commit the new contract.
+    </p>
+</section>

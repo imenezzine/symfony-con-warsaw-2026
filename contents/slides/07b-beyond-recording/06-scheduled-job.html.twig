@@ -1,0 +1,16 @@
+<section>
+    <h3>Real services, by hand, in dev</h3>
+    <pre><code class="language-bash" data-trim>
+# on your machine, with sandbox keys, every few weeks
+SYMFONY_HTTP_RECORDER=passthrough vendor/bin/phpunit --group third-party
+    </code></pre>
+    <ul style="font-size: 0.6em;">
+        <li class="fragment"><code>passthrough</code>: real calls, <code>.har</code> files neither read nor written</li>
+        <li class="fragment">Red = <b>the provider changed</b>, before production finds out</li>
+        <li class="fragment"><b>Not in CI</b>: that would bring back everything we removed</li>
+    </ul>
+    <p class="fragment callout warn" style="font-size: 0.6em;">
+        Secrets in CI, a bill on every run, failures you do not control, real payments.
+        This check stays a <b>manual</b> step: it does not get automated.
+    </p>
+</section>

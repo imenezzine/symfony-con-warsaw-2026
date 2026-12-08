@@ -1,0 +1,21 @@
+<section>
+    <p class="eyebrow">Step 2</p>
+    <h3>Add the attribute to the test</h3>
+    <pre><code class="language-php" data-trim data-line-numbers="1-15|6|9-12">
+use Symfony\Bridge\PhpUnit\Attribute\UseRecord;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+class GetRandomControllerTest extends WebTestCase
+{
+    #[UseRecord]
+    public function testRandom(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/random');
+
+        $this->assertResponseIsSuccessful();
+    }
+}
+    </code></pre>
+    <p class="fragment subtitle" style="font-size: 0.6em;">The test uses <code>GetRandomControllerTest/testRandom.har</code>, stored next to it. Nothing else changes in the code.</p>
+</section>

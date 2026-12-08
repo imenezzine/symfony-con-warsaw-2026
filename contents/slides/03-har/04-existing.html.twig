@@ -1,0 +1,17 @@
+<section>
+    <h3>Symfony already knew how to… replay</h3>
+    <pre><code class="language-php" data-trim>
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Test\HarFileResponseFactory;
+
+$client = new MockHttpClient(new HarFileResponseFactory(__DIR__.'/fixtures/api.har'));
+    </code></pre>
+    <ul style="font-size: 0.85em;">
+        <li class="fragment"><code>HarFileResponseFactory</code> already exists in the component</li>
+        <li class="fragment">But you have to produce the HAR file yourself</li>
+        <li class="fragment">The <b>recording</b> half was missing</li>
+    </ul>
+    <p class="fragment callout">
+        The recorder <b>builds on what is already there</b>: one HAR format, to record and to replay.
+    </p>
+</section>

@@ -1,0 +1,15 @@
+<section>
+    <h3>Same request, different responses</h3>
+    <pre><code class="language-php" data-trim data-line-numbers="1-5|2-3|5">
+// Recorded: an asynchronous export polled until it is ready
+$client->request('GET', 'https://api.example.com/exports/42')->toArray(); // 202
+$client->request('GET', 'https://api.example.com/exports/42')->toArray(); // 200
+
+// On replay: 202, then 200, then 200 (the last response is served again)
+    </code></pre>
+    <ul style="font-size: 0.65em;">
+        <li class="fragment">Entries are <b>appended</b> in order, never overwritten, and replayed <b>in order</b></li>
+        <li class="fragment">The replay cursor belongs to <b>the test</b>, not to the client: it survives the kernel reboot done by <code>KernelBrowser</code></li>
+        <li class="fragment"><code>RetryableHttpClient</code> cancels the failed attempt: a 500 then a 200 only records the 200</li>
+    </ul>
+</section>
